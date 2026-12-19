@@ -9,9 +9,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v5
+      - name: Unzip source
+        run: |
+          set -e
+          ls -la
+          test -f TuffSpotify-mod-source.zip
+          unzip -q TuffSpotify-mod-source.zip
+          test -f gradlew
+          ls -la
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
         with:
           java-version: "21"
           distribution: temurin
@@ -21,7 +32,8 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
         with:
           name: tuffspotify
           path: |
